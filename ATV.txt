@@ -1,0 +1,160 @@
+Ex1:
+
+function verificarNumero(numero) {
+    if (numero > 0) {
+        return "Positivo";
+    } else if (numero < 0) {
+        return "Negativo";
+    } else {
+        return "Zero";
+    }
+}
+
+console.log(verificarNumero(5));   // Positivo
+console.log(verificarNumero(-3));  // Negativo
+console.log(verificarNumero(0));   // Zero
+
+Ex2:
+
+const calcularDobro = (numero) => numero * 2;
+
+console.log(calcularDobro(5));   // 10
+console.log(calcularDobro(7));   // 14
+console.log(calcularDobro(10));  // 20
+
+Ex3:
+
+function criarContador() {
+    let contador = 0;
+
+    return function() {
+        contador++;
+        return contador;
+    };
+}
+
+// Criando dois contadores independentes
+const contador1 = criarContador();
+const contador2 = criarContador();
+
+// Testando o contador 1
+console.log(contador1()); // 1
+console.log(contador1()); // 2
+console.log(contador1()); // 3
+
+// Testando o contador 2
+console.log(contador2()); // 1
+console.log(contador2()); // 2
+
+
+Cada contador mantém seu próprio valor graças à Closure. Ou seja, contador1 e contador2 são independentes.
+
+Ex4:
+
+function Pessoa(nome, idade) {
+    this.nome = nome;
+    this.idade = idade;
+
+    this.apresentar = function() {
+        return `Olá, meu nome é ${this.nome} e tenho ${this.idade} anos`;
+    };
+}
+
+// Criando duas pessoas
+const pessoa1 = new Pessoa("João", 25);
+const pessoa2 = new Pessoa("Maria", 30);
+
+// Exibindo os dados
+console.log(pessoa1.nome);
+console.log(pessoa1.idade);
+console.log(pessoa1.apresentar());
+
+console.log(pessoa2.nome);
+console.log(pessoa2.idade);
+console.log(pessoa2.apresentar());
+
+Ex5: 
+
+function calculadora(num1, num2, operacao) {
+    if (operacao === "soma") {
+        return num1 + num2;
+    } else if (operacao === "subtracao") {
+        return num1 - num2;
+    } else if (operacao === "multiplicacao") {
+        return num1 * num2;
+    } else if (operacao === "divisao") {
+        return num1 / num2;
+    } else {
+        return "Operação inválida";
+    }
+}
+
+// Testando a função
+console.log(calculadora(10, 5, "soma"));          // 15
+console.log(calculadora(10, 5, "subtracao"));     // 5
+console.log(calculadora(10, 5, "multiplicacao")); // 50
+
+Ex6:
+
+function saudacao(nome = "Visitante", idioma = "pt") {
+    if (idioma === "pt") {
+        return `Olá, ${nome}!`;
+    } else if (idioma === "en") {
+        return `Hello, ${nome}!`;
+    } else if (idioma === "es") {
+        return `Hola, ${nome}!`;
+    }
+}
+
+// Testando a função
+console.log(saudacao());                // Olá, Visitante!
+console.log(saudacao("João"));          // Olá, João!
+console.log(saudacao("John", "en"));     // Hello, John!
+console.log(saudacao("Juan", "es"));     // Hola, Juan!
+
+Ex7:
+
+function processarArray(array, callback) {
+    const resultado = [];
+
+    for (let i = 0; i < array.length; i++) {
+        resultado.push(callback(array[i]));
+    }
+
+    return resultado;
+}
+
+// Função callback
+function dobrar(numero) {
+    return numero * 2;
+}
+
+// Testando a função
+const numeros = [1, 2, 3, 4, 5];
+
+const resultado = processarArray(numeros, dobrar);
+
+console.log(resultado);
+// [2, 4, 6, 8, 10]
+
+Ex8:
+
+function criarPessoa(nome, idade, cidade) {
+    return {
+        nome: nome,
+        idade: idade,
+        cidade: cidade,
+
+        exibir: function() {
+            return `Nome: ${this.nome}, Idade: ${this.idade}, Cidade: ${this.cidade}`;
+        }
+    };
+}
+
+// Criando duas pessoas
+const pessoa1 = criarPessoa("João", 25, "Belo Horizonte");
+const pessoa2 = criarPessoa("Maria", 30, "São Paulo");
+
+// Exibindo as informações
+console.log(pessoa1.exibir());
+console.log(pessoa2.exibir());
